@@ -1,0 +1,144 @@
+:root {
+  --bg: #1b1d23;
+  --panel: #24272f;
+  --line: #3a3e4a;
+  --x-color: #5aa9ff;
+  --o-color: #ff6b81;
+  --text: #eef0f4;
+  --muted: #9aa0ac;
+  --accent: #4caf7d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+.app {
+  background: var(--panel);
+  border-radius: 16px;
+  padding: 32px;
+  width: 100%;
+  max-width: 380px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+h1 {
+  margin: 0 0 8px;
+  font-size: 1.6rem;
+}
+
+.status {
+  color: var(--muted);
+  margin-bottom: 20px;
+  min-height: 1.4em;
+  font-size: 1.05rem;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 0 auto;
+}
+
+.cell {
+  aspect-ratio: 1 / 1;
+  background: #2f333d;
+  border: none;
+  border-radius: 10px;
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: var(--text);
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+
+.cell:hover:not(:disabled) {
+  background: #3a3f4b;
+}
+
+.cell:disabled {
+  cursor: default;
+}
+
+.cell.x {
+  color: var(--x-color);
+}
+
+.cell.o {
+  color: var(--o-color);
+}
+
+.cell.win {
+  background: rgba(76, 175, 125, 0.25);
+}
+
+.controls {
+  margin-top: 20px;
+}
+
+#reset {
+  background: var(--accent);
+  color: #0e1712;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 20px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#reset:hover {
+  filter: brightness(1.08);
+}
+
+.scoreboard {
+  margin-top: 24px;
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+}
+
+.score {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.score strong {
+  font-size: 1.3rem;
+  color: var(--text);
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #f4f5f7;
+    --panel: #ffffff;
+    --line: #e2e4e9;
+    --text: #1b1d23;
+    --muted: #6b7280;
+  }
+
+  .cell {
+    background: #f0f1f4;
+  }
+
+  .cell:hover:not(:disabled) {
+    background: #e5e7eb;
+  }
+}
